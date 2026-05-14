@@ -1,10 +1,33 @@
-// import files and packages up here
+// import express to create an Express server
+const express = require('express');
 
+// import morgan so every request is logged in the terminal
+const morgan = require('morgan');
 
-// create your express server below
-var app;
+// import node's built-in http module
+const http = require('http');
 
-// add your routes and middleware below
+// import the top spots data from data.json
+const data = require('./data.json');
 
-// finally export the express application
-module.exports = app;
+// create the express app
+const app = express();
+
+// use morgan logger with dev format
+app.use(morgan('dev'));
+
+// get request for the home route
+app.get('/', (req, res) => {
+  res.status(200).send("It's working");
+});
+
+// get request for the data route
+app.get('/data', (req, res) => {
+  res.status(200).json(data);
+});
+
+// create server object from Express app   
+const server = http.createServer(app);
+
+// export the server for tests and server/index.js
+module.exports = server;
